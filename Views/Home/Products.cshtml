@@ -1,0 +1,85 @@
+@model List<ProductCategory>
+@{
+    ViewData["Title"] = "Products";
+    string? q = ViewBag.Query;
+    string? group = ViewBag.Group;
+    List<string> groups = ViewBag.Groups;
+    var letters = Model.Select(c => char.ToUpper(c.Name[0])).Distinct().OrderBy(l => l).ToList();
+}
+
+<section class="page-hero page-hero-sm">
+    <div class="container">
+        <span class="eyebrow eyebrow-light">Laboratory chemicals</span>
+        <h1>Product categories</h1>
+        <p>@ViewBag.Total categories of reagents, stains, standards and solvents. Every product ships with MSDS and COA.</p>
+    </div>
+</section>
+
+<section class="section pt-4">
+    <div class="container">
+        <!-- Search + filters -->
+        <form method="get" asp-controller="Home" asp-action="Products" class="filter-bar" id="filterForm">
+            <div class="filter-search">
+                <i class="bi bi-search"></i>
+                <input type="search" name="q" value="@q" placeholder="Search category, e.g. buffer, HPLC, stain" aria-label="Search categories" />
+                @if (!string.IsNullOrEmpty(q) || !string.IsNullOrEmpty(group))
+                {
+                    <a class="filter-clear" asp-controller="Home" asp-action="Products" title="Clear filters"><i class="bi bi-x-lg"></i></a>
+                }
+            </div>
+            <div class="filter-groups">
+                <a class="chip @(string.IsNullOrEmpty(group) ? "active" : "")" asp-controller="Home" asp-action="Products" asp-route-q="@q">All</a>
+                @foreach (var g in groups)
+                {
+                    <a class="chip @(g == group ? "active" : "")" asp-controller="Home" asp-action="Products" asp-route-q="@q" asp-route-group="@g">@g</a>
+                }
+            </div>
+        </form>
+
+        <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+            <span class="result-count">Showing <strong>@Model.Count</strong> of @ViewBag.Total categories@(string.IsNullOrEmpty(q) ? "" : $" for \"{q}\"")</span>
+            @if (letters.Count > 3)
+            {
+                <div class="az-index d-none d-md-flex">
+                    @foreach (var l in letters)
+                    {
+                        <a href="#letter-@l">@l</a>
+                    }
+                </div>
+            }
+        </div>
+
+        @if (Model.Count == 0)
+        {
+            <div class="empty-state">
+                <i class="bi bi-flask"></i>
+                <h5>No category matches "@q"</h5>
+                <p>Try a shorter word, or <a asp-controller="Home" asp-action="Contact">ask us directly</a> — we also do custom synthesis.</p>
+            </div>
+        }
+        else
+        {
+            @foreach (var letterGroup in Model.GroupBy(c => char.ToUpper(c.Name[0])).OrderBy(g => g.Key))
+            {
+                <div class="letter-block" id="letter-@letterGroup.Key">
+                    <div class="letter-mark">@letterGroup.Key</div>
+                    <div class="row g-3">
+                        @foreach (var c in letterGroup)
+                        {
+                            <div class="col-md-6 col-lg-4">
+                                <a class="cat-row" asp-controller="Home" asp-action="ProductDetails" asp-route-slug="@c.Slug">
+                                    <span class="cat-row-icon"><i class="bi bi-flask"></i></span>
+                                    <span class="cat-row-text">
+                                        <span class="cat-row-name">@c.Name</span>
+                                        <span class="cat-row-meta">@c.Group @(c.Items.Count > 0 ? $"· {c.Items.Count} products" : "")</span>
+                                    </span>
+                                    <i class="bi bi-arrow-right cat-row-arrow"></i>
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</section>

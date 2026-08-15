@@ -1,0 +1,205 @@
+@using AlfaChemMVC.Data
+@model List<ProductCategory>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-grid"></div>
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7 hero-copy">
+                <span class="eyebrow">Umbergaon, Gujarat &middot; India</span>
+                <h1>Diagnostic kits, biological stains, laboratory reagents &amp; standard solutions.</h1>
+                <p class="lead-text">
+                    Alfa Chem Laboratories manufactures reliable, high-performance products that support clinical diagnostics,
+                    scientific research and laboratory testing — with accuracy, innovation and uncompromising quality at every batch.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a class="btn btn-light-solid" asp-controller="Home" asp-action="Products">Browse @ViewBag.TotalCategories product categories</a>
+                    <a class="btn btn-outline-light-soft" asp-controller="Home" asp-action="Contact">Request a quote</a>
+                </div>
+                <div class="hero-stats">
+                    <div><strong>@ViewBag.TotalCategories+</strong><span>Product categories</span></div>
+                    <div><strong>ISO / GMP</strong><span>Compliant production</span></div>
+                    <div><strong>NIST</strong><span>Traceable standards</span></div>
+                    <div><strong>AR &middot; LR &middot; ACS</strong><span>Purity grades</span></div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <!-- Signature: reagent-bottle label card -->
+                <div class="label-card">
+                    <div class="label-card-head">
+                        <img src="~/img/logo.png" alt="Alfa Chem" height="36" />
+                        <span class="label-cert">ISO 9001:2015</span>
+                    </div>
+                    <div class="label-title">Product portfolio</div>
+                    <div class="label-sub">Manufactured &amp; quality controlled in-house</div>
+                    <dl class="label-spec">
+                        <dt>Diagnostic kits</dt><dd>Rapid &amp; accurate medical testing</dd>
+                        <dt>Stains</dt><dd>Histology, microbiology, haematology, cytology</dd>
+                        <dt>Reagents</dt><dd>Analytical &amp; research grade</dd>
+                        <dt>Standard solutions</dt><dd>Certified reference standards, NIST traceable</dd>
+                        <dt>QC lab</dt><dd>UV-Vis &middot; HPLC &middot; ICP</dd>
+                    </dl>
+                    <div class="label-foot">
+                        <span>MSDS &amp; COA available for every product</span>
+                        <span class="label-lot">GUJ &middot; 396171</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT WE MAKE -->
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Core offerings</span>
+            <h2>Four product families. One quality system.</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="offer-card">
+                    <div class="offer-icon"><i class="bi bi-clipboard2-pulse"></i></div>
+                    <h5>Diagnostic Kits</h5>
+                    <p>For rapid and accurate medical testing in pathology labs and diagnostic centres.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="offer-card offer-stain">
+                    <div class="offer-icon"><i class="bi bi-droplet-half"></i></div>
+                    <h5>Biological Stains</h5>
+                    <p>For histology, microbiology, haematology and cytology applications.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="offer-card">
+                    <div class="offer-icon"><i class="bi bi-eyedropper"></i></div>
+                    <h5>Laboratory Reagents</h5>
+                    <p>Analytical-grade and research-use chemicals for diverse laboratory workflows.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="offer-card">
+                    <div class="offer-icon"><i class="bi bi-rulers"></i></div>
+                    <h5>Standard Solutions</h5>
+                    <p>Certified reference standards for analytical instrumentation and QC.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<section class="section section-soft">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="media-frame">
+                    <img src="@(SiteData.LiveImg)NewFolder/like1.jpg" alt="Alfa Chem laboratory" class="img-fluid" />
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <span class="eyebrow">About Alfa Chem</span>
+                <h2>Empowering innovation with high-quality chemical solutions.</h2>
+                <p>Since our establishment we have been committed to delivering reliable, high-performance products that support clinical diagnostics, scientific research and laboratory testing. Our manufacturing facility is ISO and GMP certified, ensuring each batch meets rigorous quality and safety protocols.</p>
+                <ul class="check-list">
+                    <li>ISO &amp; GMP certified production</li>
+                    <li>Consistent batch-to-batch quality</li>
+                    <li>Custom formulation support</li>
+                    <li>Trusted by pathology labs, research institutes &amp; pharma companies</li>
+                    <li>Timely delivery and responsive support</li>
+                </ul>
+                <a class="btn btn-primary-solid mt-2" asp-controller="Home" asp-action="About">More about us</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED CATEGORIES -->
+<section class="section">
+    <div class="container">
+        <div class="section-head d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+                <span class="eyebrow">Laboratory chemicals</span>
+                <h2>Featured product categories</h2>
+            </div>
+            <a class="link-arrow" asp-controller="Home" asp-action="Products">View all @ViewBag.TotalCategories categories <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-4">
+            @foreach (var c in Model)
+            {
+                <div class="col-sm-6 col-lg-4">
+                    <a class="cat-card" asp-controller="Home" asp-action="ProductDetails" asp-route-slug="@c.Slug">
+                        <div class="cat-img">
+                            @if (!string.IsNullOrEmpty(c.Image))
+                            {
+                                <img src="@c.Image" alt="@c.Name" loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="cat-placeholder"><i class="bi bi-flask"></i></div>
+                            }
+                        </div>
+                        <div class="cat-body">
+                            <span class="cat-group">@c.Group</span>
+                            <h5>@c.Name</h5>
+                            <span class="cat-link">View details <i class="bi bi-arrow-right"></i></span>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- VIDEO + QUALITY -->
+<section class="section section-dark">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <span class="eyebrow eyebrow-light">Our commitment to quality</span>
+                <h2>Strict QC/QA across every production stage.</h2>
+                <p>Our ISO and GMP-compliant systems guarantee the highest standards of safety, consistency and performance. Every product goes through in-process and final testing with full documentation and traceability.</p>
+                <div class="grade-chips">
+                    <span>AR Grade</span><span>LR Grade</span><span>ACS Grade</span><span>IP / BP / USP</span><span>Custom grades</span>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="video-frame">
+                    <iframe src="https://www.youtube.com/embed/FK2RaJ1EfA8" title="Alfa Chem Laboratories" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section">
+    <div class="container">
+        <div class="section-head text-center">
+            <span class="eyebrow">Certifications</span>
+            <h2>Certified. Audited. Trusted.</h2>
+        </div>
+        <div class="cert-row">
+            @foreach (var c in SiteData.Certifications)
+            {
+                <div class="cert-item"><img src="@c" alt="Certification" loading="lazy" /></div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <h3>Need a product not listed, or a custom formulation?</h3>
+            <p class="mb-0">Our team of chemists and microbiologists will guide you every step of the way.</p>
+        </div>
+        <a class="btn btn-light-solid" asp-controller="Home" asp-action="Contact">Contact us</a>
+    </div>
+</section>

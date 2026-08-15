@@ -1,0 +1,143 @@
+@using AlfaChemMVC.Data
+@{
+    ViewData["Title"] = "About";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow eyebrow-light">About us</span>
+        <h1>Alfa Chem Laboratories</h1>
+        <p>A leading manufacturer of diagnostic kits, biological stains, laboratory reagents and standard solutions, based in Umbergaon, Gujarat (India).</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <div class="media-frame">
+                    <img src="@(SiteData.LiveImg)Products.jpg" alt="Alfa Chem products" class="img-fluid" />
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <span class="eyebrow">Who we are</span>
+                <h2>Accuracy, innovation and uncompromising quality.</h2>
+                <p>Since our establishment we have remained committed to delivering reliable, high-performance products that support clinical diagnostics, scientific research and laboratory testing.</p>
+                <p>Our manufacturing facility is ISO and GMP certified, ensuring each batch meets rigorous quality and safety protocols. Whether for diagnostics or analytical calibration, our customers rely on us for precision, consistency and compliance.</p>
+                <p class="mb-0">With a team of skilled chemists, microbiologists and technicians, we continuously invest in <strong>R&amp;D</strong> and <strong>customer-centric innovation</strong>. Our growing presence in Indian and international markets reflects our dedication to quality and satisfaction.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Core offerings</span>
+            <h2>What we manufacture</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6"><div class="spec-tile"><span class="spec-key">Diagnostic Kits</span><span class="spec-val">For rapid and accurate medical testing.</span></div></div>
+            <div class="col-md-6"><div class="spec-tile"><span class="spec-key">Stains</span><span class="spec-val">For histology, microbiology, haematology and cytology applications.</span></div></div>
+            <div class="col-md-6"><div class="spec-tile"><span class="spec-key">Reagents</span><span class="spec-val">Analytical-grade and research-use chemicals for diverse laboratory workflows.</span></div></div>
+            <div class="col-md-6"><div class="spec-tile"><span class="spec-key">Standard Solutions</span><span class="spec-val">Certified reference standards for analytical instrumentation and QC.</span></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <span class="eyebrow">Why choose us</span>
+                <h2>Built for labs that cannot compromise.</h2>
+                <ul class="check-list">
+                    <li>ISO &amp; GMP certified production</li>
+                    <li>Consistent batch quality</li>
+                    <li>Custom formulation support</li>
+                    <li>Trusted by pathology labs, research institutes &amp; pharma companies</li>
+                    <li>Timely delivery and responsive support</li>
+                </ul>
+                <p class="mt-3">At Alfa Chem Laboratories we don't just manufacture chemicals — we enable diagnostics, empower research and contribute to better healthcare.</p>
+            </div>
+            <div class="col-lg-6">
+                <div class="mission-card">
+                    <span class="eyebrow eyebrow-light">Our mission</span>
+                    <p>To empower diagnostics and scientific discovery through innovative, high-quality chemical solutions. We support laboratories, hospitals and research institutions with products that lead to better health and scientific advancement.</p>
+                    <div class="mission-contact">
+                        <span><i class="bi bi-geo-alt"></i> @SiteData.Address</span>
+                        <span><i class="bi bi-telephone"></i> @SiteData.Phone1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-dark">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow eyebrow-light">Our commitment to quality</span>
+            <h2>Strict QC/QA across all production stages.</h2>
+            <p class="text-soft">Our ISO and GMP-compliant systems guarantee the highest standards of safety, consistency and performance.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="dark-tile">
+                    <h5>Our QC lab is equipped with</h5>
+                    <ul>
+                        <li>Advanced analytical instruments (UV-Vis, HPLC, ICP, etc.)</li>
+                        <li>In-process and final product testing</li>
+                        <li>Documentation and traceability as per regulatory norms</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="dark-tile">
+                    <h5>Every product is inspected for</h5>
+                    <ul>
+                        <li>Batch-to-batch consistency</li>
+                        <li>Certified composition and purity</li>
+                        <li>Compliance with regulatory guidelines</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-12 col-lg-4">
+                <div class="dark-tile">
+                    <h5>Grades of purity we offer</h5>
+                    <ul>
+                        <li><strong>AR Grade</strong> — high-precision analytical use</li>
+                        <li><strong>LR Grade</strong> — general-purpose lab work</li>
+                        <li><strong>ACS Grade</strong> — meets or exceeds ACS standards</li>
+                        <li><strong>IP / BP / USP</strong> — clinical and pharmaceutical use</li>
+                        <li><strong>Custom grades</strong> — tailored per client needs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Industries we serve</span>
+            <h2>Partners in India's scientific and healthcare infrastructure.</h2>
+        </div>
+        <div class="industry-row">
+            <span><i class="bi bi-hospital"></i> Clinical Laboratories &amp; Diagnostic Centres</span>
+            <span><i class="bi bi-mortarboard"></i> Research &amp; Educational Institutions</span>
+            <span><i class="bi bi-capsule"></i> Pharmaceutical &amp; Biotech Companies</span>
+            <span><i class="bi bi-tree"></i> Environmental &amp; Industrial Testing Labs</span>
+            <span><i class="bi bi-cup-straw"></i> Food &amp; Water Testing Labs</span>
+        </div>
+        <p class="mt-4 mb-0">Alfa Chem Laboratories combines technical expertise with customer-first service, delivering dependable products with unmatched quality. Explore our product range and experience the assurance of quality and precision.</p>
+    </div>
+</section>
+
+<section class="cta-band">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <h3 class="mb-0">Explore our full range of laboratory chemicals.</h3>
+        <a class="btn btn-light-solid" asp-controller="Home" asp-action="Products">View products</a>
+    </div>
+</section>

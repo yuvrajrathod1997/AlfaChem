@@ -1,0 +1,116 @@
+@using AlfaChemMVC.Data
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Alfa Chem Laboratories</title>
+    <meta name="description" content="Alfa Chem Laboratories - manufacturer of diagnostic kits, biological stains, laboratory reagents and standard solutions. Umbergaon, Gujarat, India." />
+    <link rel="icon" href="~/img/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="~/css/site.css" rel="stylesheet" />
+</head>
+<body>
+    <!-- Top strip -->
+    <div class="topbar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-none d-md-flex gap-4">
+                <span><i class="bi bi-telephone"></i> <a href="tel:919323180068">@SiteData.Phone1</a></span>
+                <span><i class="bi bi-envelope"></i> <a href="mailto:@SiteData.Email">@SiteData.Email</a></span>
+            </div>
+            <div class="topbar-tag">ISO 9001:2015 &middot; ISO 14001:2015 &middot; GMP compliant &middot; Umbergaon, Gujarat</div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top site-nav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                <img src="~/img/logo.png" alt="Alfa Chem Laboratories" height="44" />
+                <span class="brand-text">
+                    <strong>ALFA CHEM</strong><small>LABORATORIES</small>
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="bi bi-list"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString()=="Index"?"active":"")" asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li class="nav-item"><a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString()=="About"?"active":"")" asp-controller="Home" asp-action="About">About</a></li>
+                    <li class="nav-item"><a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString()=="Products" || ViewContext.RouteData.Values["action"]?.ToString()=="ProductDetails" ?"active":"")" asp-controller="Home" asp-action="Products">Products</a></li>
+                    <li class="nav-item"><a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString()=="Contact"?"active":"")" asp-controller="Home" asp-action="Contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <form class="nav-search" asp-controller="Home" asp-action="Products" method="get" role="search">
+                            <i class="bi bi-search"></i>
+                            <input type="search" name="q" placeholder="Search categories" aria-label="Search categories" />
+                        </form>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-accent btn-sm" asp-controller="Home" asp-action="Contact">Request a quote</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <img src="~/img/logo.png" alt="Alfa Chem" height="48" class="mb-3 footer-logo" />
+                    <p class="footer-about">Manufacturer of diagnostic kits, biological stains, laboratory reagents and standard solutions since our establishment in Umbergaon, Gujarat. ISO and GMP compliant production.</p>
+                    <div class="d-flex gap-2 mt-3">
+                        @foreach (var c in SiteData.Certifications)
+                        {
+                            <img src="@c" alt="Certification" class="cert-mini" />
+                        }
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="footer-head">Quick links</h6>
+                    <ul class="footer-links">
+                        <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li><a asp-controller="Home" asp-action="About">About us</a></li>
+                        <li><a asp-controller="Home" asp-action="Products">Products</a></li>
+                        <li><a asp-controller="Home" asp-action="Contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="footer-head">Get in touch</h6>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-geo-alt"></i><span>@SiteData.Address</span></li>
+                        <li><i class="bi bi-telephone"></i><span><a href="tel:919323180068">@SiteData.Phone1</a><br /><a href="tel:918154077847">@SiteData.Phone2</a></span></li>
+                        <li><i class="bi bi-envelope"></i><span><a href="mailto:@SiteData.Email">@SiteData.Email</a></span></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="footer-head">Our location</h6>
+                    <div class="footer-map">
+                        <iframe src="@SiteData.MapEmbed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Alfa Chem Laboratories map"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; @DateTime.Now.Year Alfa Chem Laboratories. All rights reserved.</span>
+                <span>Design by <a href="https://scriptindia.in/" target="_blank" rel="noopener">SCRIPT INDIA</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/919323180068" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="bi bi-whatsapp"></i></a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

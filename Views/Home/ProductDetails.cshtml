@@ -1,0 +1,122 @@
+@using AlfaChemMVC.Data
+@model ProductCategory
+@{
+    ViewData["Title"] = Model.Name;
+    ProductCategory? prev = ViewBag.Prev;
+    ProductCategory? next = ViewBag.Next;
+    bool hasExtra = Model.Items.Any(i => !string.IsNullOrEmpty(i.MolWeight) || !string.IsNullOrEmpty(i.Formula) || !string.IsNullOrEmpty(i.HsCode));
+}
+
+<section class="page-hero page-hero-sm">
+    <div class="container">
+        <nav aria-label="breadcrumb" class="crumbs">
+            <a asp-controller="Home" asp-action="Index">Home</a> <i class="bi bi-chevron-right"></i>
+            <a asp-controller="Home" asp-action="Products">Products</a> <i class="bi bi-chevron-right"></i>
+            <span>@Model.Name</span>
+        </nav>
+        <span class="eyebrow eyebrow-light">@Model.Group</span>
+        <h1>@Model.Name</h1>
+        <p>@(Model.Items.Count > 0 ? $"{Model.Items.Count} products in this category." : "Full product list available on request.") MSDS and COA are supplied with every product.</p>
+    </div>
+</section>
+
+<section class="section pt-4">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-9">
+                @if (Model.Items.Count > 0)
+                {
+                    <div class="table-tools">
+                        <div class="filter-search">
+                            <i class="bi bi-search"></i>
+                            <input type="search" id="tableFilter" placeholder="Filter by product name or CAS no." aria-label="Filter products" />
+                        </div>
+                        <span class="result-count" id="tableCount">@Model.Items.Count products</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table product-table" id="productTable">
+                            <thead>
+                                <tr>
+                                    <th>Product name</th>
+                                    <th>CAS No.</th>
+                                    <th>UN No.</th>
+                                    <th>IMCO</th>
+                                    @if (hasExtra)
+                                    {
+                                        <th>Mol. wt.</th>
+                                        <th>Formula</th>
+                                        <th>H.S. code</th>
+                                    }
+                                    <th>Packaging</th>
+                                    <th>Docs</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var p in Model.Items)
+                                {
+                                    <tr>
+                                        <td class="td-name">@p.Name</td>
+                                        <td class="mono">@p.CasNo</td>
+                                        <td class="mono">@p.UnNo</td>
+                                        <td class="mono">@p.Imco</td>
+                                        @if (hasExtra)
+                                        {
+                                            <td class="mono">@(string.IsNullOrEmpty(p.MolWeight) ? "—" : p.MolWeight)</td>
+                                            <td class="mono">@(string.IsNullOrEmpty(p.Formula) ? "—" : p.Formula)</td>
+                                            <td class="mono">@(string.IsNullOrEmpty(p.HsCode) ? "—" : p.HsCode)</td>
+                                        }
+                                        <td class="mono">@p.Packaging</td>
+                                        <td class="td-docs">
+                                            <a href="mailto:@SiteData.Email?subject=MSDS request: @p.Name" class="doc-pill" title="Request MSDS">MSDS</a>
+                                            <a href="mailto:@SiteData.Email?subject=COA request: @p.Name" class="doc-pill" title="Request COA">COA</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="empty-state">
+                        <i class="bi bi-file-earmark-text"></i>
+                        <h5>Product list for @Model.Name</h5>
+                        <p>Send us your requirement and we will share the full catalogue with grades, packaging and pricing.</p>
+                        <a class="btn btn-primary-solid" asp-controller="Home" asp-action="Contact">Request the catalogue</a>
+                    </div>
+                }
+
+                <div class="prev-next">
+                    @if (prev != null)
+                    {
+                        <a asp-controller="Home" asp-action="ProductDetails" asp-route-slug="@prev.Slug"><i class="bi bi-arrow-left"></i> <span>@prev.Name</span></a>
+                    }
+                    else { <span></span> }
+                    @if (next != null)
+                    {
+                        <a asp-controller="Home" asp-action="ProductDetails" asp-route-slug="@next.Slug" class="text-end"><span>@next.Name</span> <i class="bi bi-arrow-right"></i></a>
+                    }
+                </div>
+            </div>
+
+            <aside class="col-lg-3">
+                <div class="side-card">
+                    <h6>Need a quote?</h6>
+                    <p>Tell us the product, grade and pack size. We reply within one business day.</p>
+                    <a class="btn btn-primary-solid w-100" asp-controller="Home" asp-action="Contact">Request a quote</a>
+                    <hr />
+                    <ul class="side-contact">
+                        <li><i class="bi bi-telephone"></i><a href="tel:919323180068">@SiteData.Phone1</a></li>
+                        <li><i class="bi bi-envelope"></i><a href="mailto:@SiteData.Email">@SiteData.Email</a></li>
+                    </ul>
+                </div>
+                <div class="side-card mt-3">
+                    <h6>Grades available</h6>
+                    <div class="grade-chips grade-chips-dark">
+                        <span>AR</span><span>LR</span><span>ACS</span><span>IP / BP / USP</span><span>Custom</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
